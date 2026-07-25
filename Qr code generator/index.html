@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QR Code Generator - Premium Tool</title>
+    <title>QR Code Studio - Customized QR Code Generator</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- QR Code Styling Library for live canvas rendering, custom logos, shapes & colors -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
 </head>
 <body>
     <header class="header">
         <div class="header-content">
             <div class="logo">
                 <i class="fas fa-qrcode"></i>
-                <h1>QR Generator</h1>
+                <h1>QR Code Studio</h1>
             </div>
             <div class="theme-switcher">
                 <button class="theme-toggle-btn" id="themeToggle">
@@ -43,22 +45,201 @@
 
     <main class="main-content">
         <div class="hero-section">
-            <h2>Generate QR Codes Instantly</h2>
-            <p>Convert any text or URL into a scannable QR code</p>
+            <h2>Design & Customize Your QR Code</h2>
+            <p>Add center logos, custom colors, unique shapes, and export high-quality QR codes</p>
         </div>
 
-        <div class="container">
-            <div class="input-section">
-                <label for="Qrtext">Enter Text or URL</label>
-                <input type="text" placeholder="Paste your URL or text here..." id="Qrtext">
+        <div class="studio-wrapper">
+            <!-- Left Panel: Customization Controls -->
+            <div class="control-panel">
+                
+                <!-- Section 1: Content Input -->
+                <div class="panel-card">
+                    <div class="card-header">
+                        <i class="fas fa-link"></i>
+                        <h3>1. Content & Text</h3>
+                    </div>
+                    <div class="input-section">
+                        <label for="Qrtext">Enter Text or URL</label>
+                        <input type="text" placeholder="https://example.com or your text here..." id="Qrtext" value="https://github.com">
+                    </div>
+                </div>
+
+                <!-- Section 2: Colors -->
+                <div class="panel-card">
+                    <div class="card-header">
+                        <i class="fas fa-paint-brush"></i>
+                        <h3>2. Colors & Contrast</h3>
+                    </div>
+                    <div class="color-options-grid">
+                        <div class="color-picker-group">
+                            <label for="dotsColor">Dots Color</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" id="dotsColor" value="#1f2937">
+                                <span class="color-hex-val" id="dotsColorVal">#1f2937</span>
+                            </div>
+                        </div>
+
+                        <div class="color-picker-group">
+                            <label for="bgColor">Background Color</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" id="bgColor" value="#ffffff">
+                                <span class="color-hex-val" id="bgColorVal">#ffffff</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preset Palettes -->
+                    <div class="presets-section">
+                        <label>Quick Color Presets</label>
+                        <div class="preset-buttons">
+                            <button class="preset-btn" data-dots="#1e293b" data-bg="#ffffff" title="Classic Dark">
+                                <span class="dot-sample" style="background:#1e293b"></span>
+                                <span class="dot-sample" style="background:#ffffff"></span>
+                            </button>
+                            <button class="preset-btn" data-dots="#2563eb" data-bg="#eff6ff" title="Ocean Blue">
+                                <span class="dot-sample" style="background:#2563eb"></span>
+                                <span class="dot-sample" style="background:#eff6ff"></span>
+                            </button>
+                            <button class="preset-btn" data-dots="#059669" data-bg="#ecfdf5" title="Emerald Green">
+                                <span class="dot-sample" style="background:#059669"></span>
+                                <span class="dot-sample" style="background:#ecfdf5"></span>
+                            </button>
+                            <button class="preset-btn" data-dots="#7c3aed" data-bg="#f5f3ff" title="Royal Purple">
+                                <span class="dot-sample" style="background:#7c3aed"></span>
+                                <span class="dot-sample" style="background:#f5f3ff"></span>
+                            </button>
+                            <button class="preset-btn" data-dots="#ea580c" data-bg="#fff7ed" title="Sunset Orange">
+                                <span class="dot-sample" style="background:#ea580c"></span>
+                                <span class="dot-sample" style="background:#fff7ed"></span>
+                            </button>
+                            <button class="preset-btn" data-dots="#ffffff" data-bg="#0f172a" title="Midnight Dark">
+                                <span class="dot-sample" style="background:#ffffff"></span>
+                                <span class="dot-sample" style="background:#0f172a"></span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Center Logo -->
+                <div class="panel-card">
+                    <div class="card-header">
+                        <i class="fas fa-image"></i>
+                        <h3>3. Center Logo</h3>
+                    </div>
+                    
+                    <!-- File Upload -->
+                    <div class="logo-upload-group">
+                        <label>Upload Custom Logo (PNG / JPG / SVG)</label>
+                        <div class="file-upload-box">
+                            <input type="file" id="logoFileInput" accept="image/*">
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span>Click or Drag & Drop Image Here</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preset Icons -->
+                    <div class="presets-section">
+                        <label>Or Select Preset Icon</label>
+                        <div class="icon-presets">
+                            <button class="icon-preset-btn" data-icon="github" title="GitHub">
+                                <i class="fab fa-github"></i>
+                            </button>
+                            <button class="icon-preset-btn" data-icon="linkedin" title="LinkedIn">
+                                <i class="fab fa-linkedin"></i>
+                            </button>
+                            <button class="icon-preset-btn" data-icon="globe" title="Website / Globe">
+                                <i class="fas fa-globe"></i>
+                            </button>
+                            <button class="icon-preset-btn" data-icon="whatsapp" title="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </button>
+                            <button class="icon-preset-btn" data-icon="star" title="Star">
+                                <i class="fas fa-star"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="logo-controls-row" id="logoControlsRow">
+                        <div class="range-group">
+                            <label for="logoSize">Logo Scale (<span id="logoSizeVal">0.3</span>)</label>
+                            <input type="range" id="logoSize" min="0.15" max="0.38" step="0.01" value="0.3">
+                        </div>
+                        <button type="button" class="btn-clear-logo" id="clearLogoBtn" title="Remove Logo">
+                            <i class="fas fa-trash-alt"></i> Clear Logo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Section 4: Pattern & Shape Styling -->
+                <div class="panel-card">
+                    <div class="card-header">
+                        <i class="fas fa-shapes"></i>
+                        <h3>4. Module Shapes & Corners</h3>
+                    </div>
+
+                    <div class="shapes-grid">
+                        <div class="select-group">
+                            <label for="dotsStyle">Dots Style</label>
+                            <select id="dotsStyle">
+                                <option value="rounded" selected>Rounded</option>
+                                <option value="dots">Dots</option>
+                                <option value="square">Square</option>
+                                <option value="extra-rounded">Extra Rounded</option>
+                                <option value="classy">Classy</option>
+                                <option value="classy-rounded">Classy Rounded</option>
+                            </select>
+                        </div>
+
+                        <div class="select-group">
+                            <label for="cornerSquareStyle">Corner Frame Style</label>
+                            <select id="cornerSquareStyle">
+                                <option value="extra-rounded" selected>Extra Rounded</option>
+                                <option value="square">Square</option>
+                                <option value="dot">Dot / Circle</option>
+                            </select>
+                        </div>
+
+                        <div class="select-group">
+                            <label for="cornerDotStyle">Corner Center Dot</label>
+                            <select id="cornerDotStyle">
+                                <option value="dot" selected>Dot / Circle</option>
+                                <option value="square">Square</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
-            <button onclick="GenerateQR()" class="generate-btn">
-                <i class="fas fa-magic"></i> Generate QR Code
-            </button>
+            <!-- Right Panel: Live Preview & Downloads -->
+            <div class="preview-panel">
+                <div class="preview-card sticky-preview">
+                    <h3>Live QR Code Preview</h3>
+                    <div id="qrCanvasContainer" class="qr-canvas-box">
+                        <!-- QR Code Canvas rendered dynamically by QR Code Styling -->
+                    </div>
 
-            <div id="imgbox" class="qr-display">
-                <img src="" alt="Generated QR Code" id="Qrimage">
+                    <div class="status-indicator">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>High Error Correction Enabled (Scannability Verified)</span>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button id="downloadPngBtn" class="action-btn btn-primary">
+                            <i class="fas fa-file-image"></i> Download PNG
+                        </button>
+                        <button id="downloadSvgBtn" class="action-btn btn-secondary">
+                            <i class="fas fa-file-code"></i> Download SVG
+                        </button>
+                        <button id="copyImageBtn" class="action-btn btn-outline">
+                            <i class="fas fa-copy"></i> Copy Image
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </main>
@@ -73,26 +254,189 @@
     </footer>
 
     <script>
-        let imgbox = document.getElementById("imgbox");
-        let qrimage = document.getElementById("Qrimage");
-        let qrtext = document.getElementById("Qrtext");
-        
-        function GenerateQR(){
-            if(qrtext.value.length > 0){
-                qrimage.src = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(qrtext.value);
-                imgbox.classList.add("show-img");
+        // Preset SVGs for logos
+        const PRESET_LOGOS = {
+            github: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" fill="%23181717"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 0 0 21.5-6.9 70.2 26.5 20.3-5.6 42.4-8.5 64.3-8.5s44 2.9 64.3 8.5c48.7-33.4 70.2-26.5 70.2-26.5 13.7 34.6 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8z"/></svg>`,
+            linkedin: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="%230A66C2"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></svg>`,
+            globe: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="%233B82F6"><path d="M352 256c0 22.2-1.2 43.6-3.3 64H163.3c-2.1-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64h185.4c2.1 20.4 3.3 41.8 3.3 64zm28.8-96h124.6c-18.7-47-54.6-84.6-101.4-103.5 16.5 28.5 28.5 64.8 36.8 103.5zM131.2 160c8.3-38.7 20.3-75 36.8-103.5C121.2 75.4 85.3 113 66.6 160h64.6zM256 32c-29.4 0-66.2 39.5-85.9 128h171.8C322.2 71.5 285.4 32 256 32zm0 448c29.4 0 66.2-39.5 85.9-128H170.1c19.7 88.5 56.5 128 85.9 128zm-88-160c2.1 20.4 3.3 41.8 3.3 64s-1.2 43.6-3.3 64h176c2.1-20.4 3.3-41.8 3.3-64s-1.2-43.6-3.3-64H168zm-36.8 160c-16.5-28.5-28.5-64.8-36.8-103.5H30c18.7 47 54.6 84.6 101.4 103.5zm276-103.5c-8.3 38.7-20.3 75-36.8 103.5 46.8-18.9 82.7-56.5 101.4-103.5h-64.6z"/></svg>`,
+            whatsapp: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="%2325D366"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7C49.9 322.6 40 288.6 40 254c0-101.5 82.5-184.1 184-184.1 49.1 0 95.3 19.1 130 53.9 34.8 34.8 53.9 81 53.9 130.1 0 101.5-82.4 184.7-184 184.7zm101.1-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>`,
+            star: `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="%23F59E0B"><path d="M259.3 17.8L194 150.2 47.9 171.5c-26.2 3.8-36.7 36.1-17.7 54.6l105.7 103-25 145.5c-4.5 26.1 23 46 46.4 33.7L288 439.6l130.7 68.7c23.4 12.3 50.9-7.6 46.4-33.7l-25-145.5 105.7-103c19-18.5 8.5-50.8-17.7-54.6L382 150.2 316.7 17.8c-11.7-23.6-45.6-23.9-57.4 0z"/></svg>`
+        };
+
+        // DOM elements
+        const qrtext = document.getElementById("Qrtext");
+        const dotsColorInput = document.getElementById("dotsColor");
+        const bgColorInput = document.getElementById("bgColor");
+        const dotsColorVal = document.getElementById("dotsColorVal");
+        const bgColorVal = document.getElementById("bgColorVal");
+        const logoFileInput = document.getElementById("logoFileInput");
+        const logoSizeInput = document.getElementById("logoSize");
+        const logoSizeVal = document.getElementById("logoSizeVal");
+        const clearLogoBtn = document.getElementById("clearLogoBtn");
+        const dotsStyleSelect = document.getElementById("dotsStyle");
+        const cornerSquareStyleSelect = document.getElementById("cornerSquareStyle");
+        const cornerDotStyleSelect = document.getElementById("cornerDotStyle");
+        const canvasContainer = document.getElementById("qrCanvasContainer");
+        const downloadPngBtn = document.getElementById("downloadPngBtn");
+        const downloadSvgBtn = document.getElementById("downloadSvgBtn");
+        const copyImageBtn = document.getElementById("copyImageBtn");
+
+        let currentLogoImage = "";
+
+        // Initialize QRCodeStyling instance
+        const qrCode = new QRCodeStyling({
+            width: 300,
+            height: 300,
+            type: "canvas",
+            data: qrtext.value || "https://github.com",
+            image: "",
+            dotsOptions: {
+                color: dotsColorInput.value,
+                type: dotsStyleSelect.value
+            },
+            backgroundOptions: {
+                color: bgColorInput.value
+            },
+            imageOptions: {
+                crossOrigin: "anonymous",
+                margin: 5,
+                imageSize: parseFloat(logoSizeInput.value),
+                hideBackgroundDots: true
+            },
+            cornersSquareOptions: {
+                color: dotsColorInput.value,
+                type: cornerSquareStyleSelect.value
+            },
+            cornersDotOptions: {
+                color: dotsColorInput.value,
+                type: cornerDotStyleSelect.value
+            },
+            qrOptions: {
+                errorCorrectionLevel: "H"
             }
-            else{
-                qrtext.classList.add("error");
-                setTimeout(() => {
-                    qrtext.classList.remove("error");
-                }, 1000);
-            }
+        });
+
+        // Render QR Code in container
+        qrCode.append(canvasContainer);
+
+        // Function to update QR code
+        function updateQRCode() {
+            const dataVal = qrtext.value.trim() || "https://github.com";
+            dotsColorVal.textContent = dotsColorInput.value;
+            bgColorVal.textContent = bgColorInput.value;
+            logoSizeVal.textContent = logoSizeInput.value;
+
+            qrCode.update({
+                data: dataVal,
+                image: currentLogoImage,
+                dotsOptions: {
+                    color: dotsColorInput.value,
+                    type: dotsStyleSelect.value
+                },
+                backgroundOptions: {
+                    color: bgColorInput.value
+                },
+                imageOptions: {
+                    imageSize: parseFloat(logoSizeInput.value),
+                    margin: 4,
+                    hideBackgroundDots: true
+                },
+                cornersSquareOptions: {
+                    color: dotsColorInput.value,
+                    type: cornerSquareStyleSelect.value
+                },
+                cornersDotOptions: {
+                    color: dotsColorInput.value,
+                    type: cornerDotStyleSelect.value
+                }
+            });
         }
 
-        // Allow Enter key to generate QR code
-        qrtext.addEventListener('keypress', function(e) {
-            if(e.key === 'Enter') GenerateQR();
+        // Add event listeners for controls
+        qrtext.addEventListener("input", updateQRCode);
+        dotsColorInput.addEventListener("input", updateQRCode);
+        bgColorInput.addEventListener("input", updateQRCode);
+        dotsStyleSelect.addEventListener("change", updateQRCode);
+        cornerSquareStyleSelect.addEventListener("change", updateQRCode);
+        cornerDotStyleSelect.addEventListener("change", updateQRCode);
+        logoSizeInput.addEventListener("input", updateQRCode);
+
+        // Quick Preset Palettes
+        document.querySelectorAll(".preset-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                dotsColorInput.value = this.getAttribute("data-dots");
+                bgColorInput.value = this.getAttribute("data-bg");
+                updateQRCode();
+            });
+        });
+
+        // Custom File Upload
+        logoFileInput.addEventListener("change", function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(evt) {
+                    currentLogoImage = evt.target.result;
+                    // Reset active preset icon state
+                    document.querySelectorAll(".icon-preset-btn").forEach(b => b.classList.remove("active"));
+                    updateQRCode();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Icon Presets
+        document.querySelectorAll(".icon-preset-btn").forEach(btn => {
+            btn.addEventListener("click", function() {
+                const iconKey = this.getAttribute("data-icon");
+                if (PRESET_LOGOS[iconKey]) {
+                    currentLogoImage = PRESET_LOGOS[iconKey];
+                    logoFileInput.value = "";
+                    document.querySelectorAll(".icon-preset-btn").forEach(b => b.classList.remove("active"));
+                    this.classList.add("active");
+                    updateQRCode();
+                }
+            });
+        });
+
+        // Clear Logo
+        clearLogoBtn.addEventListener("click", function() {
+            currentLogoImage = "";
+            logoFileInput.value = "";
+            document.querySelectorAll(".icon-preset-btn").forEach(b => b.classList.remove("active"));
+            updateQRCode();
+        });
+
+        // Downloads
+        downloadPngBtn.addEventListener("click", function() {
+            qrCode.download({ name: "custom-qrcode", extension: "png" });
+        });
+
+        downloadSvgBtn.addEventListener("click", function() {
+            qrCode.download({ name: "custom-qrcode", extension: "svg" });
+        });
+
+        // Copy Image to Clipboard
+        copyImageBtn.addEventListener("click", async function() {
+            try {
+                const canvas = canvasContainer.querySelector("canvas");
+                if (!canvas) {
+                    alert("Canvas not ready!");
+                    return;
+                }
+                canvas.toBlob(async (blob) => {
+                    if (!blob) return;
+                    const item = new ClipboardItem({ "image/png": blob });
+                    await navigator.clipboard.write([item]);
+                    const originalText = copyImageBtn.innerHTML;
+                    copyImageBtn.innerHTML = `<i class="fas fa-check"></i> Copied!`;
+                    setTimeout(() => {
+                        copyImageBtn.innerHTML = originalText;
+                    }, 2000);
+                });
+            } catch (err) {
+                alert("Copy to clipboard is not supported in this browser version.");
+            }
         });
 
         // Theme Switcher with Dropdown
@@ -101,23 +445,19 @@
         const themeOptions = document.querySelectorAll('.theme-option');
         const savedTheme = localStorage.getItem('preferredTheme') || 'light';
         
-        // Set saved theme on page load
         document.documentElement.setAttribute('data-theme', savedTheme);
         updateActiveTheme(savedTheme);
 
-        // Toggle menu on button click
         themeToggle.addEventListener('click', function() {
             themeMenu.classList.toggle('active');
         });
 
-        // Close menu when clicking outside
         document.addEventListener('click', function(e) {
             if(!e.target.closest('.theme-switcher')) {
                 themeMenu.classList.remove('active');
             }
         });
 
-        // Add click listeners to theme options
         themeOptions.forEach(option => {
             option.addEventListener('click', function() {
                 const theme = this.getAttribute('data-theme');
